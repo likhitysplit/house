@@ -1,10 +1,10 @@
 package org.house;
 
 public enum Suit {
-    HEART("♥"),
-    SPADE("♠"),
-    CLUB("♣"),
-    DIAMOND("♦");
+    HEARTS("h"),
+    SPADES("s"),
+    CLUBS("c"),
+    DIAMONDS("d");
 
     private String symbol;
 
