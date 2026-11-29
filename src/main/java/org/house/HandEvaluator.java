@@ -5,7 +5,7 @@ import java.util.List;
 
 public class HandEvaluator {
 
-    public static HandCategory evaluate(List<Card> hand) {
+    public static HandValue evaluate(List<Card> hand) {
         int quads = 0, trips = 0, pairs = 0;
         int[] rankCounts = countRanks(hand);
         for (int rankCount : rankCounts) {
@@ -41,23 +41,23 @@ public class HandEvaluator {
 
         // --- Decide, best hand first ---
         if (straightFlushTop != -1) {
-            return HandCategory.STRAIGHT_FLUSH;
+            return new HandValue(HandCategory.STRAIGHT_FLUSH, List.of());
         } else if (quads >= 1) {
-            return HandCategory.FOUR_OF_A_KIND;
+            return new HandValue(HandCategory.FOUR_OF_A_KIND, List.of());
         } else if ((trips >= 1 && pairs >= 1) || trips >= 2) {
-            return HandCategory.FULL_HOUSE;
+            return new HandValue(HandCategory.FULL_HOUSE, List.of());
         } else if (flushSuit != -1) {
-            return HandCategory.FLUSH;
+            return new HandValue(HandCategory.FLUSH, List.of());
         } else if (straightTop != -1) {
-            return HandCategory.STRAIGHT;
+            return new HandValue(HandCategory.STRAIGHT, List.of());
         } else if (trips >= 1) {
-            return HandCategory.THREE_OF_A_KIND;
+            return new HandValue(HandCategory.THREE_OF_A_KIND, List.of());
         } else if (pairs >= 2) {
-            return HandCategory.TWO_PAIR;
+            return new HandValue(HandCategory.TWO_PAIR, List.of());
         } else if (pairs == 1) {
-            return HandCategory.PAIR;
+            return new HandValue(HandCategory.PAIR, List.of());
         }
-        return HandCategory.HIGH_CARD;
+        return new HandValue(HandCategory.HIGH_CARD, List.of());
     }
 
     private static int[] countRanks(List<Card> cards) {
